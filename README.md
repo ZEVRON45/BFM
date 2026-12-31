@@ -44,10 +44,11 @@ npm run build       # production build into dist/
 
 ## Contact form
 
-The contact form posts to `/api/enquiry`. The endpoint code and its API
-key are kept out of this public repo (`api/` and `.env` are gitignored);
-add your own endpoint with `RESEND_API_KEY` + `CONTACT_TO_EMAIL` env vars
-to receive enquiries. See `.env.example` for the variable names.
+The contact form submits to [Web3Forms](https://web3forms.com), which
+emails each enquiry to the address registered for the access key. Set
+`VITE_WEB3FORMS_ACCESS_KEY` in Vercel project env settings (and in a
+local `.env`, which is gitignored — see `.env.example`). No backend or
+API endpoint is included in this repo.
 
 ## Images and credits
 

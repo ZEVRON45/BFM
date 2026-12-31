@@ -1032,12 +1032,22 @@ function ContactPage() {
     mutate: async () => {
       setSending(true);
       try {
-        const res = await fetch("/api/enquiry", {
+        const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+        if (!accessKey) throw new Error("Contact delivery is not configured yet.");
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: name.trim(), email: email.trim(), subject, message: message.trim() }),
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: accessKey,
+            name: name.trim(),
+            email: email.trim(),
+            subject: `[Meghauli Films] ${subject}`,
+            message: message.trim(),
+            from_name: "Meghauli Films website",
+          }),
         });
-        if (!res.ok) throw new Error("That didn't send. Please try again.");
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) throw new Error("That didn't send. Please try again.");
         setSent(true);
       } catch (error) {
         setErrors({ form: error instanceof Error ? error.message : "That didn't send. Please try again." });
