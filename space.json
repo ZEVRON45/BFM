@@ -1,0 +1,8 @@
+{
+  "description": "Website for Meghauli Films, the Nepali production banner behind Behuli from Meghauli (2024) and Zero Degree (in cinemas 29 January 2027): films, posters and stills, about the directors, and contact.",
+  "entry": "client/dist/index.html",
+  "name": "Meghauli Films",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "movie-production-house-website"
+}
