@@ -1,9 +1,4 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
-import type { Actions } from "../../server/src/actions";
-import { api } from "./api";
 import { Gallery } from "./Gallery";
 import {
   about,
@@ -15,8 +10,6 @@ import {
   house,
   type Film,
 } from "./content";
-
-const FIELDS = actionFields<typeof Actions>();
 
 type Route =
   | { page: "home" }
@@ -72,7 +65,6 @@ export function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
-      <SafeAreaTopScrim backgroundColor="var(--bg)" />
       <Nav currentPage={route.page} />
       <main key={route.page + (route.page === "film" ? route.slug : "")}>
         {route.page === "home" && <Home />}
@@ -1034,15 +1026,24 @@ function ContactPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
 
-  const submit = useMutation({
-    mutationFn: () =>
-      api.submitEnquiry({ name: name.trim(), email: email.trim(), subject, message: message.trim() }),
-    onSuccess: () => setSent(true),
-    onError: (error) =>
-      setErrors({
-        form: error instanceof Error ? error.message : "That didn't send. Please try again.",
-      }),
-  });
+  const [sending, setSending] = useState(false);
+  const submit = {
+    isPending: sending,
+    mutate: async () => {
+      setSending(true);
+      try {
+        const res = await fetch("/api/enquiry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: name.trim(), email: email.trim(), subject, message: message.trim() }),
+        });
+        if (!res.ok) throw new Error("That didn't send. Please try again.");
+        setSent(true);
+      } catch (error) {
+        setErrors({ form: error instanceof Error ? error.message : "That didn't send. Please try again." });
+      } finally { setSending(false); }
+    },
+  };
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -1101,7 +1102,7 @@ function ContactPage() {
                 </label>
                 <input
                   id="enquiry-name"
-                  {...FIELDS.submitEnquiry.name}
+                  name="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Full name"
@@ -1122,7 +1123,7 @@ function ContactPage() {
                 </label>
                 <input
                   id="enquiry-email"
-                  {...FIELDS.submitEnquiry.email}
+                  name="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
@@ -1160,7 +1161,7 @@ function ContactPage() {
                 </label>
                 <textarea
                   id="enquiry-message"
-                  {...FIELDS.submitEnquiry.message}
+                  name="message"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us what it's about…"

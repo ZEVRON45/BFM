@@ -28,40 +28,26 @@ without touching layout code.
 
 ## Tech
 
-- React 19 + TypeScript, Tailwind CSS v4
-- Bun as package manager / bundler
-- Server actions (`server/src/actions.ts`) + Drizzle ORM over SQLite
-  (`server/src/schema.ts`, migrations in `drizzle/`)
+- React 19 + TypeScript, Tailwind CSS v4, Vite
 - Hash-based routing (`#/films`, `#/directors`, …) — no router dependency
+- Standalone build: no Muse Space SDK dependency; deploys as-is on Vercel
+  (`vercel.json` included)
 
 ## Running and building
 
 ```sh
-bun install
-bun run typecheck   # tsc over client + server
-bun run build       # server bundle + client bundle into */dist
+npm install
+npm run dev         # local dev server
+npm run typecheck   # tsc over the client
+npm run build       # production build into dist/
 ```
-
-> **Note on `@hatch/space-sdk`:** this site was built as a Muse Space, and
-> `package.json` resolves `@hatch/space-sdk` from a local `file:` path
-> (`/opt/hatch/.../space-sdk.tgz`) that only exists inside that environment —
-> it is not published on npm. Inside Muse everything builds as-is. To build
-> or host it elsewhere (Vercel, Netlify, your own server), that dependency
-> needs replacing: the client uses it for the React Query client, typed
-> action calls (`client/src/api.ts`, `client/src/main.tsx`) and the client
-> bundle (`client/build.mjs`); the server uses it for `defineAction`
-> (`server/src/actions.ts`). Swapping those for a plain Vite build plus a
-> small API endpoint is the main porting task.
 
 ## Contact form backend
 
-The contact form is real, not decorative: it posts to the `submitEnquiry`
-server action, which validates the input and stores it in a
-`contact_enquiries` SQLite table (see `drizzle/0002_contact_enquiries.sql`).
-That means a purely static host can serve every page but **cannot** store
-enquiries — the form needs the server-action runtime (or your own API /
-form service wired into `client/src/api.ts`). No enquiry data is included in
-this repository.
+The contact form posts to `api/enquiry.ts`, a Vercel serverless function that
+delivers enquiries by email via Resend. Set `RESEND_API_KEY` and
+`CONTACT_TO_EMAIL` in the Vercel project settings to switch it on; until
+then the endpoint returns 503 rather than pretending an enquiry was sent.
 
 ## Images and credits
 
@@ -80,21 +66,17 @@ point to the official uploads on YouTube.
 ## Layout of this repo
 
 ```
+index.html          page shell, meta/OG tags, favicon
+vite.config.ts      Vite + React + Tailwind
+vercel.json         Vercel build settings
+api/
+  enquiry.ts        contact form endpoint (Resend)
 client/
-  index.html        page shell, meta/OG tags, favicon
-  build.mjs         client bundle entry
   src/
     App.tsx         pages and routing
     Gallery.tsx     sliding photo strips + lightbox
     content.ts      all editorial content and sources
-    api.ts          typed client for the server actions
     theme.css       design tokens and poster-wall styles
     assets/         posters, stills, set photos, portraits
-server/
-  src/
-    actions.ts      submitEnquiry server action
-    schema.ts       contact_enquiries table
-drizzle/            SQL migrations
-space.json          Muse Space metadata (name, description, entry)
 icon.webp           site icon
 ```
