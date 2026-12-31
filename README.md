@@ -42,14 +42,12 @@ npm run typecheck   # tsc over the client
 npm run build       # production build into dist/
 ```
 
-## Contact form backend
+## Contact form
 
-The contact form posts to `api/enquiry.ts`, a Vercel serverless function
-that delivers enquiries by email via Resend. The API key is **never** in
-the repo: it is read from environment variables. Copy `.env.example` to
-`.env` for local dev (`.env` is gitignored), and set `RESEND_API_KEY` +
-`CONTACT_TO_EMAIL` in Vercel project settings for production. Until then
-the endpoint returns 503 rather than pretending an enquiry was sent.
+The contact form posts to `/api/enquiry`. The endpoint code and its API
+key are kept out of this public repo (`api/` and `.env` are gitignored);
+add your own endpoint with `RESEND_API_KEY` + `CONTACT_TO_EMAIL` env vars
+to receive enquiries. See `.env.example` for the variable names.
 
 ## Images and credits
 
@@ -71,8 +69,6 @@ point to the official uploads on YouTube.
 index.html          page shell, meta/OG tags, favicon
 vite.config.ts      Vite + React + Tailwind
 vercel.json         Vercel build settings
-api/
-  enquiry.ts        contact form endpoint (key via env vars)
 .env.example        env var names (copy to .env, gitignored)
 client/
   src/
