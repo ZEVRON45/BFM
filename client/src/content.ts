@@ -5,24 +5,24 @@
 // (budget, opening collection), the copy says so.
 // ---------------------------------------------------------------------------
 
-import behuliPoster from "./assets/behuli-poster.jpg";
-import behuliStill from "./assets/behuli-still.jpg";
-import behuliStill2 from "./assets/behuli-still2.jpg";
-import zeroPoster from "./assets/zero-degree-poster.jpg";
-import zeroHorizontalPoster from "./assets/zero-degree-horizontal-poster.jpg";
-import zeroStill from "./assets/zero-still.jpg";
-import zeroHorsePoster from "./assets/zero-horse-poster.jpg";
-import zeroFreezerPoster from "./assets/zero-freezer-poster.jpg";
-import zeroSetBanner from "./assets/zero-set-banner.jpg";
-import zeroWrap from "./assets/zero-wrap.jpg";
-import zeroSetGroup from "./assets/zero-set-group.jpg";
-import behuliSetFirstDay from "./assets/behuli-set-firstday.jpg";
-import behuliStillBijay from "./assets/behuli-still-bijay.jpg";
-import behuliStillCouple from "./assets/behuli-still-couple.jpg";
-import behuliStillDance from "./assets/behuli-still-dance.jpg";
-import behuliStillPuja from "./assets/behuli-still-puja.jpg";
-import sajanKafle from "./assets/sajan-kafle.jpg";
-import aakashBaral from "./assets/aakash-baral.jpg";
+import behuliPoster from "../../meghauli-films-images/client/src/assets/behuli-poster.jpg";
+import behuliStill from "../../meghauli-films-images/client/src/assets/behuli-still.jpg";
+import behuliStill2 from "../../meghauli-films-images/client/src/assets/behuli-still2.jpg";
+import zeroPoster from "../../meghauli-films-images/client/src/assets/zero-degree-poster.jpg";
+import zeroHorizontalPoster from "../../meghauli-films-images/client/src/assets/zero-degree-horizontal-poster.jpg";
+import zeroStill from "../../meghauli-films-images/client/src/assets/zero-still.jpg";
+import zeroHorsePoster from "../../meghauli-films-images/client/src/assets/zero-horse-poster.jpg";
+import zeroFreezerPoster from "../../meghauli-films-images/client/src/assets/zero-freezer-poster.jpg";
+import zeroSetBanner from "../../meghauli-films-images/client/src/assets/zero-set-banner.jpg";
+import zeroWrap from "../../meghauli-films-images/client/src/assets/zero-wrap.jpg";
+import zeroSetGroup from "../../meghauli-films-images/client/src/assets/zero-set-group.jpg";
+import behuliSetFirstDay from "../../meghauli-films-images/client/src/assets/behuli-set-firstday.jpg";
+import behuliStillBijay from "../../meghauli-films-images/client/src/assets/behuli-still-bijay.jpg";
+import behuliStillCouple from "../../meghauli-films-images/client/src/assets/behuli-still-couple.jpg";
+import behuliStillDance from "../../meghauli-films-images/client/src/assets/behuli-still-dance.jpg";
+import behuliStillPuja from "../../meghauli-films-images/client/src/assets/behuli-still-puja.jpg";
+import sajanKafle from "../../meghauli-films-images/client/src/assets/sajan-kafle.jpg";
+import aakashBaral from "../../meghauli-films-images/client/src/assets/aakash-baral.jpg";
 
 export const house = {
   name: "Meghauli Films",
