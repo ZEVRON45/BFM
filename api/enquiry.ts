@@ -1,6 +1,6 @@
-// Contact form endpoint for Vercel. Set RESEND_API_KEY and CONTACT_TO_EMAIL
-// in Vercel project settings; until then it returns 503 rather than
-// pretending an enquiry was delivered.
+// Contact form endpoint for Vercel. Secrets come from environment variables
+// (RESEND_API_KEY, CONTACT_TO_EMAIL) set in Vercel project settings or a
+// local .env file — never commit real values. .env is gitignored.
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const { name, email, subject, message } = req.body ?? {};
