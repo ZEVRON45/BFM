@@ -1225,6 +1225,10 @@ function Footer() {
           Meghauli Films · Behuli from Meghauli (2024) · Zero Degree (2027).
           Posters and stills © their respective productions.
         </p>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--ink-dim)]">
+          This is an unofficial, fan-made website. It is not affiliated with
+          or endorsed by Meghauli Films.
+        </p>
         <p className="mt-4 font-mono text-xs text-[var(--ink-dim)]">
           © {new Date().getFullYear()} {house.name}
         </p>
